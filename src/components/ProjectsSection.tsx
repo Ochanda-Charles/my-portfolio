@@ -19,6 +19,15 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: 'Memes & Markets',
+    description: 'The official website for the Memes & Markets podcast. Features a live Twitch player, an episode orbit around a custom-rendered globe fed by YouTube, and a careers board the hosts update straight from Google Sheets.',
+    image: '/projects/memes-and-markets.webp',
+    alt: 'Screenshot of the Memes & Markets homepage showing the wordmark, platform links, and recent episodes orbiting a red globe',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'YouTube API', 'Twitch API', 'Playwright'],
+    github: 'https://github.com/benleavitt/Memes-Markets-website',
+    live: 'https://www.memesandmarkets.com/',
+  },
+  {
     title: 'NeuroContent',
     description: 'An AI-powered brain activity prediction platform for content creators. Analyzes videos to predict neural responses with interactive 3D brain visualizations and AI coaching.',
     youtubeId: 'YjyIUzACaT0',
