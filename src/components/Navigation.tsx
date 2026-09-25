@@ -1,16 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Moon, Sun } from 'lucide-react';
-
-const navItems = [
-  { label: 'Home', href: '#home' },
-  { label: 'Journey', href: '#journey' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Community', href: '#community' },
-  { label: 'Content', href: '#content' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
-];
+import { useLocation, useNavigate } from 'react-router-dom';
+import { navItems } from '../sections';
 
 interface NavigationProps {
   darkMode: boolean;
@@ -23,14 +15,29 @@ export function Navigation({ darkMode, toggleDarkMode }: NavigationProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === '/';
+
   useEffect(() => {
     // Always show navigation
     setIsVisible(true);
+  }, []);
+
+  useEffect(() => {
+    // On a section page the active item is fixed by the URL; only the single-page
+    // scroll needs a listener to work out where the reader currently is.
+    if (!isHome) {
+      const current = navItems.find((item) => item.path === location.pathname);
+      setActiveSection(current ? current.id : '');
+      return;
+    }
+
+    setActiveSection('home');
 
     const handleScroll = () => {
-      // Update active section based on scroll position
-      const sections = navItems.map(item => item.href.substring(1));
-      const currentSection = sections.find(section => {
+      const sections = navItems.map((item) => item.id);
+      const currentSection = sections.find((section) => {
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
@@ -46,21 +53,28 @@ export function Navigation({ darkMode, toggleDarkMode }: NavigationProps) {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isHome, location.pathname]);
 
-  const scrollToSection = (href: string) => {
-    setIsTransitioning(true);
+  const goTo = (item: { id: string; path: string }) => {
     setMobileMenuOpen(false);
 
-    const targetId = href.substring(1);
-    const element = document.getElementById(targetId);
-
-    if (element) {
-      // Smooth scroll to section
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // On the home page keep the smooth in-page scroll; elsewhere each nav item is
+    // a real page, so navigate to it.
+    if (isHome) {
+      setIsTransitioning(true);
+      const element = document.getElementById(item.id);
+      element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => setIsTransitioning(false), 800);
+      return;
     }
 
-    // Remove transition overlay after animation
+    if (item.path === location.pathname) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    setIsTransitioning(true);
+    navigate(item.path);
     setTimeout(() => setIsTransitioning(false), 800);
   };
 
@@ -97,8 +111,9 @@ export function Navigation({ darkMode, toggleDarkMode }: NavigationProps) {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.2 }}
-                  onClick={() => scrollToSection('#home')}
+                  onClick={() => goTo({ id: 'home', path: '/' })}
                   className={`${darkMode ? 'text-white' : 'text-[#111827]'} cursor-pointer hover:opacity-80 transition-opacity`}
+                  aria-label="Go to home"
                 >
                   <span className="text-[#FF7A59] text-3xl" style={{ fontWeight: 600 }}>Ochanda Charles</span>
                 </motion.button>
@@ -107,17 +122,18 @@ export function Navigation({ darkMode, toggleDarkMode }: NavigationProps) {
                 <div className="hidden md:flex items-center gap-8">
                   {navItems.map((item, index) => (
                     <motion.button
-                      key={item.href}
+                      key={item.path}
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.1 * index }}
-                      onClick={() => scrollToSection(item.href)}
+                      onClick={() => goTo(item)}
+                      aria-current={activeSection === item.id ? 'page' : undefined}
                       className={`relative ${darkMode ? 'text-white' : 'text-[#111827]'
-                        } hover:text-[#FF7A59] transition-colors ${activeSection === item.href.substring(1) ? 'text-[#FF7A59]' : ''
+                        } hover:text-[#FF7A59] transition-colors ${activeSection === item.id ? 'text-[#FF7A59]' : ''
                         }`}
                     >
                       {item.label}
-                      {activeSection === item.href.substring(1) && (
+                      {activeSection === item.id && (
                         <motion.div
                           layoutId="activeSection"
                           className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#FF7A59]"
@@ -151,6 +167,7 @@ export function Navigation({ darkMode, toggleDarkMode }: NavigationProps) {
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                     className={`${darkMode ? 'text-white hover:text-[#FF7A59]' : 'text-[#111827] hover:text-[#FF7A59]'
                       } transition-colors`}
+                    aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
                   >
                     {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                   </button>
@@ -175,13 +192,14 @@ export function Navigation({ darkMode, toggleDarkMode }: NavigationProps) {
             <div className="flex flex-col p-6 gap-4">
               {navItems.map((item, index) => (
                 <motion.button
-                  key={item.href}
+                  key={item.path}
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 * index }}
-                  onClick={() => scrollToSection(item.href)}
+                  onClick={() => goTo(item)}
+                  aria-current={activeSection === item.id ? 'page' : undefined}
                   className={`text-left ${darkMode ? 'text-white' : 'text-[#111827]'
-                    } hover:text-[#FF7A59] transition-colors py-2 ${activeSection === item.href.substring(1) ? 'text-[#FF7A59]' : ''
+                    } hover:text-[#FF7A59] transition-colors py-2 ${activeSection === item.id ? 'text-[#FF7A59]' : ''
                     }`}
                 >
                   {item.label}
