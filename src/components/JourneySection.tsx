@@ -1,8 +1,9 @@
 import { motion, useInView, AnimatePresence } from 'motion/react';
 import { useRef, useState } from 'react';
-import { Users, Palette, Shield, Code2, Share2, Layout, MessageSquare, Terminal, ArrowRight } from 'lucide-react';
+import { Users, Palette, Shield, Code2, Share2, Layout, MessageSquare, Terminal, TrendingUp, ArrowRight } from 'lucide-react';
 import { Button } from './ui/button';
 import { ImageWithFallback } from './figma/ImageWithFallback';
+import { useSectionNav } from '../useSectionNav';
 
 const journeySteps = [
   {
@@ -61,6 +62,23 @@ const journeySteps = [
       { name: 'Community Leadership', icon: Users },
     ],
   },
+  {
+    id: 'memesandmarkets',
+    company: 'Memes & Markets',
+    role: 'Community Manager',
+    timeframe: '2026 - Present',
+    subtitle: 'Turning a listener base into a community',
+    description:
+      "Built the show's Discord from the ground up — channel structure, roles, bots, webhooks, and the onboarding flow new listeners land in. I run day-to-day moderation and engagement, research macro and crypto topics ahead of each recording, shape social strategy across the show's platforms, and contribute towards development of our various products.",
+    image: 'https://res.cloudinary.com/ochanda-portfolio-website/image/upload/f_auto,q_auto,w_1200/v1790313946/Improved_banners_wbojli.png',
+    skills: [
+      { name: 'Community Management', icon: Users },
+      { name: 'Social & Content Strategy', icon: Share2 },
+      { name: 'Software Development', icon: Code2 },
+      { name: 'UX/UI Design', icon: Palette },
+      { name: 'Research & Macroanalysis', icon: TrendingUp },
+    ],
+  },
 ];
 
 export function JourneySection() {
@@ -68,10 +86,7 @@ export function JourneySection() {
   const isInView = useInView(ref, { once: true, amount: 0.2 });
   const [activeTab, setActiveTab] = useState<string>(journeySteps[0].id);
 
-  const scrollToProjects = () => {
-    const projectsSection = document.getElementById('projects');
-    projectsSection?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const goToSection = useSectionNav();
 
   return (
     <section id="journey" className="min-h-screen bg-white dark:bg-black py-24 px-6">
@@ -267,7 +282,7 @@ export function JourneySection() {
             "Each step shaped the next — from creativity to community to code."
           </p>
           <Button
-            onClick={scrollToProjects}
+            onClick={() => goToSection('projects')}
             className="bg-[#FF7A59] text-white hover:bg-[#2563EB] transition-colors"
           >
             View My Projects
