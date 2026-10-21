@@ -1,7 +1,72 @@
 import { motion, useInView } from 'motion/react';
 import { useRef, useState } from 'react';
-import { ExternalLink, ChevronDown } from 'lucide-react';
+import {
+  ExternalLink,
+  ChevronDown,
+  Users,
+  CalendarDays,
+  MessageCircle,
+  Lock,
+  type LucideIcon,
+} from 'lucide-react';
+import { Card } from './ui/card';
+import { Button } from './ui/button';
 import { ImageWithFallback } from './figma/ImageWithFallback';
+
+interface Community {
+  id: string;
+  name: string;
+  /** Where the community actually lives — a platform or a place. */
+  platform: string;
+  role: string;
+  description: string;
+  /** Carried through the card: top rule, platform badge, tags, and call to action. */
+  accent: string;
+  image: string;
+  alt: string;
+  tags: string[];
+  /** The joining terms, spelled out next to the button rather than left as a surprise. */
+  access: string;
+  accessIcon: LucideIcon;
+  href: string;
+  cta: string;
+}
+
+// Communities built and run, as opposed to the one-off events further down.
+const communities: Community[] = [
+  {
+    id: 'sui-kenya',
+    name: 'Sui Kenya',
+    platform: 'Nairobi, Kenya',
+    role: 'Community Lead',
+    description:
+      'The local home for Sui builders in Kenya. What began as a handful of developers curious about Move now meets regularly for meetups, bootcamps, and Nights of Code — hands-on sessions on Sui fundamentals, Walrus, and zkLogin.',
+    accent: '#2563EB',
+    image: '/community/sui-kenya.jpg',
+    alt: 'The Sui Kenya community gathered at a meetup in front of a banner carrying the Sui Kenya, Full Sail, and Adamur logos',
+    tags: ['Sui Move', 'Developer Education', 'Meetups & Bootcamps'],
+    access: 'Free to join · open WhatsApp group',
+    accessIcon: MessageCircle,
+    href: 'https://chat.whatsapp.com/EOw7yUHrQ7gIj1kvcmBuaW',
+    cta: 'Join the WhatsApp group',
+  },
+  {
+    id: 'memes-and-markets',
+    name: 'Memes & Markets',
+    platform: 'Discord',
+    role: 'Community Builder & Moderator',
+    description:
+      'The Discord behind the Memes & Markets podcast, where listeners become participants. I built and moderate the server — channels for market talk, episode threads, and a careers board that points members at real roles in the space.',
+    accent: '#FF7A59',
+    image: '/projects/memes-and-markets.webp',
+    alt: 'The Memes & Markets site, the podcast the Discord community is built around',
+    tags: ['Discord', 'Moderation', 'Podcast Community'],
+    access: 'Paid membership · joined through Whop',
+    accessIcon: Lock,
+    href: 'https://whop.com/memes-and-markets/memes-and-markets-hq-membership/',
+    cta: 'Join on Whop',
+  },
+];
 
 // Event category structure
 const eventCategories = [
@@ -118,6 +183,124 @@ export function CommunitySection() {
           <p className="text-[#111827] dark:text-white opacity-70 max-w-2xl mx-auto">
             Communities, connections, and experiences that empower users
           </p>
+        </motion.div>
+
+        {/* Communities built and run */}
+        <div className="mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex items-center gap-4 mb-8"
+          >
+            <Users className="w-5 h-5 text-[#FF7A59] flex-shrink-0" aria-hidden="true" />
+            <h3 className="text-[#111827] dark:text-white whitespace-nowrap">Communities I've Built</h3>
+            <div className="flex-1 border-t border-gray-100 dark:border-[#2a2a2a]" />
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {communities.map((community, index) => (
+              <motion.div
+                key={community.id}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
+              >
+                <Card className="overflow-hidden border-2 border-transparent hover:border-[#FF7A59] transition-all duration-300 h-full flex flex-col gap-0">
+                  {/* Accent rule keeps each community visually distinct */}
+                  <div className="h-1 w-full" style={{ backgroundColor: community.accent }} />
+
+                  <div className="aspect-video overflow-hidden relative group">
+                    <ImageWithFallback
+                      src={community.image}
+                      alt={community.alt}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div
+                      className="absolute top-3 left-3 px-2.5 py-1 rounded-md shadow-sm"
+                      style={{ backgroundColor: community.accent }}
+                    >
+                      <span className="text-white text-xs font-medium">{community.platform}</span>
+                    </div>
+                  </div>
+
+                  <div className="p-6 flex-1 flex flex-col">
+                    <h3 className="text-[#111827] dark:text-white mb-2">{community.name}</h3>
+
+                    <div className="flex items-center gap-2 mb-3">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                        style={{ backgroundColor: community.accent }}
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm text-[#6B7280] dark:text-[#a1a1a1]">{community.role}</span>
+                    </div>
+
+                    <p className="text-[#111827] dark:text-white opacity-70 mb-4 flex-1">
+                      {community.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {community.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-3 py-1 text-sm font-medium rounded-full border bg-transparent"
+                          style={{ color: community.accent, borderColor: `${community.accent}55` }}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* What joining actually involves, stated next to the button. */}
+                    <div
+                      className="flex items-center gap-2 mb-4 px-3 py-2 rounded-lg"
+                      style={{ backgroundColor: `${community.accent}14` }}
+                    >
+                      <community.accessIcon
+                        className="w-4 h-4 flex-shrink-0"
+                        style={{ color: community.accent }}
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm text-[#111827] dark:text-white opacity-70">
+                        {community.access}
+                      </span>
+                    </div>
+
+                    <Button
+                      size="sm"
+                      className="w-full text-white hover:opacity-90 transition-opacity"
+                      style={{ backgroundColor: community.accent }}
+                      asChild
+                    >
+                      <a
+                        href={community.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${community.cta} — ${community.access} (opens in a new tab)`}
+                      >
+                        {community.cta}
+                        <ExternalLink className="w-4 h-4 ml-2" aria-hidden="true" />
+                      </a>
+                    </Button>
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Events and speaking */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="flex items-center gap-4 mb-8"
+        >
+          <CalendarDays className="w-5 h-5 text-[#FF7A59] flex-shrink-0" aria-hidden="true" />
+          <h3 className="text-[#111827] dark:text-white whitespace-nowrap">Events & Speaking</h3>
+          <div className="flex-1 border-t border-gray-100 dark:border-[#2a2a2a]" />
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
