@@ -102,7 +102,7 @@ export function Navigation({ darkMode, toggleDarkMode }: NavigationProps) {
             exit={{ y: -100, opacity: 0 }}
             transition={{ duration: 0.3 }}
             className={`fixed top-0 left-0 right-0 ${darkMode ? 'bg-black/80' : 'bg-white/80'
-              } backdrop-blur-md border-b ${darkMode ? 'border-[#2a2a2a]' : 'border-[#111827] border-opacity-10'
+              } backdrop-blur-md border-b ${darkMode ? 'border-[#2a2a2a]' : 'border-[#111827]/10'
               } z-50`}
           >
             <div className="max-w-7xl mx-auto px-6 py-4">
@@ -186,7 +186,7 @@ export function Navigation({ darkMode, toggleDarkMode }: NavigationProps) {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
             transition={{ duration: 0.3 }}
-            className={`fixed top-[73px] right-0 bottom-0 w-64 ${darkMode ? 'bg-black border-[#2a2a2a]' : 'bg-white border-[#111827] border-opacity-10'
+            className={`fixed top-[73px] right-0 bottom-0 w-64 ${darkMode ? 'bg-black border-[#2a2a2a]' : 'bg-white border-[#111827]/10'
               } border-l z-40 md:hidden`}
           >
             <div className="flex flex-col p-6 gap-4">

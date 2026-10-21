@@ -80,7 +80,7 @@ export function SkillsSection() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={isInView ? { opacity: 1, scale: 1 } : {}}
                     transition={{ duration: 0.3, delay: index * 0.2 + i * 0.05 }}
-                    className="px-4 py-2 bg-[#F9FAFB] dark:bg-[#1a1a1a] text-[#111827] dark:text-white rounded-full border border-[#111827] border-opacity-10 dark:border-[#2a2a2a]"
+                    className="px-4 py-2 bg-[#F9FAFB] dark:bg-[#1a1a1a] text-[#111827] dark:text-white rounded-full border border-[#111827]/10 dark:border-[#2a2a2a]"
                   >
                     {skill}
                   </motion.span>

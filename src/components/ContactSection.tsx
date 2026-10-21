@@ -163,7 +163,7 @@ export function ContactSection() {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`flex items-center gap-3 p-4 bg-white dark:bg-[#1a1a1a] rounded-lg border border-opacity-10 ${link.color}`}
+                  className={`flex items-center gap-3 p-4 bg-white dark:bg-[#1a1a1a] rounded-lg border ${link.color}`}
                 >
                   <link.icon />
                   <span>{link.label}</span>

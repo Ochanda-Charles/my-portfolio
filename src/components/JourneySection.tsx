@@ -119,7 +119,7 @@ export function JourneySection() {
                   }`}
                 onClick={() => setActiveTab(step.id)}
               >
-                <div className="h-full min-h-[400px] bg-[#F9FAFB] dark:bg-[#0a0a0a] border-2 border-[#111827] dark:border-[#2a2a2a] border-opacity-10 hover:border-[#FF7A59] transition-colors overflow-hidden">
+                <div className="h-full min-h-[400px] bg-[#F9FAFB] dark:bg-[#0a0a0a] border-2 border-[#111827]/10 dark:border-[#2a2a2a] hover:border-[#FF7A59] transition-colors overflow-hidden">
                   {/* Collapsed Tab */}
                   <AnimatePresence mode="wait">
                     {!isActive ? (
@@ -132,7 +132,7 @@ export function JourneySection() {
                         className="h-full flex items-center justify-center p-6"
                       >
                         <div className="text-center">
-                          <div className="w-12 h-12 rounded-full bg-[#FF7A59] bg-opacity-10 flex items-center justify-center mx-auto mb-4">
+                          <div className="w-12 h-12 rounded-full bg-[#FF7A59]/10 flex items-center justify-center mx-auto mb-4">
                             <IconComponent className="w-6 h-6 text-[#FF7A59]" />
                           </div>
                           <h3 className="text-[#111827] dark:text-white mb-2 mx-auto" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>
@@ -163,7 +163,7 @@ export function JourneySection() {
                           <p className="text-[#111827] dark:text-white opacity-90 mb-4">{step.subtitle}</p>
                         </div>
 
-                        <div className="mb-6 rounded-lg overflow-hidden border border-[#111827] dark:border-[#2a2a2a] border-opacity-10">
+                        <div className="mb-6 rounded-lg overflow-hidden border border-[#111827]/10 dark:border-[#2a2a2a]">
                           <ImageWithFallback
                             src={step.image}
                             alt={step.company}
@@ -177,7 +177,7 @@ export function JourneySection() {
                           {step.skills.map((skill, i) => (
                             <div
                               key={i}
-                              className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-[#1a1a1a] border border-[#FF7A59] border-opacity-30 rounded-full"
+                              className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-[#1a1a1a] border border-[#FF7A59]/30 rounded-full"
                             >
                               <skill.icon className="w-4 h-4 text-[#FF7A59]" />
                               <span className="text-[#111827] dark:text-white">{skill.name}</span>
@@ -204,14 +204,14 @@ export function JourneySection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="overflow-hidden rounded-lg bg-[#F9FAFB] dark:bg-[#0a0a0a] border-2 border-[#111827] dark:border-[#2a2a2a] border-opacity-10"
+                className="overflow-hidden rounded-lg bg-[#F9FAFB] dark:bg-[#0a0a0a] border-2 border-[#111827]/10 dark:border-[#2a2a2a]"
               >
                 <button
                   onClick={() => setActiveTab(isActive ? '' : step.id)}
                   className="w-full p-6 text-left flex items-center justify-between hover:bg-white dark:hover:bg-[#0a0a0a] transition-colors"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-[#FF7A59] bg-opacity-10 flex items-center justify-center flex-shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#FF7A59]/10 flex items-center justify-center flex-shrink-0">
                       <IconComponent className="w-5 h-5 text-[#FF7A59]" />
                     </div>
                     <div>
@@ -237,11 +237,11 @@ export function JourneySection() {
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
                     >
-                      <div className="p-6 pt-0 border-t border-[#111827] dark:border-[#2a2a2a] border-opacity-10">
+                      <div className="p-6 pt-0 border-t border-[#111827]/10 dark:border-[#2a2a2a]">
                         <p className="text-[#FF7A59] mb-2">{step.role}</p>
                         <p className="text-[#111827] dark:text-white opacity-90 mb-4">{step.subtitle}</p>
 
-                        <div className="mb-4 rounded-lg overflow-hidden border border-[#111827] dark:border-[#2a2a2a] border-opacity-10">
+                        <div className="mb-4 rounded-lg overflow-hidden border border-[#111827]/10 dark:border-[#2a2a2a]">
                           <ImageWithFallback
                             src={step.image}
                             alt={step.company}
@@ -255,7 +255,7 @@ export function JourneySection() {
                           {step.skills.map((skill, i) => (
                             <div
                               key={i}
-                              className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-[#1a1a1a] border border-[#FF7A59] border-opacity-30 rounded-full"
+                              className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-[#1a1a1a] border border-[#FF7A59]/30 rounded-full"
                             >
                               <skill.icon className="w-4 h-4 text-[#FF7A59]" />
                               <span className="text-[#111827] dark:text-white">{skill.name}</span>
@@ -276,7 +276,7 @@ export function JourneySection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-center pt-8 border-t border-[#111827] dark:border-[#2a2a2a] border-opacity-10"
+          className="text-center pt-8 border-t border-[#111827]/10 dark:border-[#2a2a2a]"
         >
           <p className="text-[#111827] dark:text-white opacity-70 mb-6 italic">
             "Each step shaped the next — from creativity to community to code."
