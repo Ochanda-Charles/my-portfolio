@@ -1,4 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* Utilities are generated from the files below on every build, so a class used in
+   a component always exists in the output. */
+@source '../**/*.{ts,tsx}';
 
 @custom-variant dark (&:is(.dark *));
 
