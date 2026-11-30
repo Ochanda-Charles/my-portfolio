@@ -68,7 +68,7 @@ export function HeroSection({ darkMode }: HeroSectionProps) {
           transition={{ delay: 0.2, duration: 0.6, ease: "easeInOut" }}
           className={`${darkMode ? 'text-white' : 'text-[#111827]'} mb-6 text-sm md:text-xl lg:text-2xl`}
         >
-          "Great technology must be an order of magnitude better than the status quo to gain traction, but technical superiority is only the starting point. I believe a project’s true longevity is found in the quality of its community, not just its syntax. My work in focuses on building human ecosystems that are as robust and high-performing as the code itself."
+          "Great technology must be an order of magnitude better than the status quo to gain traction, but technical superiority is only the starting point. I believe a project’s true longevity is found in the quality of its community, not just its syntax. My work focuses on building human ecosystems that are as robust and high-performing as the code itself."
         </motion.h1>
 
         {/* Impact Metrics - Minimalistic Display */}
